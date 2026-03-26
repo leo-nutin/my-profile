@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Léo Nutin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #161616;
+      --border: #2a2a2a;
+      --accent: #c9a96e;
+      --accent-dim: rgba(201, 169, 110, 0.12);
+      --text: #e8e2d9;
+      --muted: #7a746c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      overflow-x: hidden;
+    }
+
+    /* ── Lang switcher ── */
+    .lang-bar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+
+    .lang-btn {
+      background: none;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      padding: 5px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #555;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .lang-btn:hover { border-color: var(--accent); color: #a07840; }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card::before {
+      content: '';
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .card-inner { padding: 3rem; }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .avatar-wrap { flex-shrink: 0; position: relative; }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 2px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+    }
+
+    .age-badge {
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      background: var(--accent);
+      color: #0d0d0d;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: 1px;
+    }
+
+    .header-info { flex: 1; padding-top: 6px; }
+
+    .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 300;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    .section-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .bio {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #c4bdb4;
+      font-weight: 300;
+    }
+
+    /* ── Stats ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-top: 2.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .stat {
+      background: var(--surface);
+      padding: 1.2rem 1rem;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .stat:hover { background: var(--accent-dim); }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+    }
+
+    .stat-name {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    /* ── Contact ── */
+    .contact-section {
+      margin-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+      background: transparent;
+    }
+
+    .contact-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .contact-icon {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-icon svg { width: 22px; height: 22px; }
+
+    .contact-label {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-left: auto;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 500px) {
+      .card-inner { padding: 2rem 1.5rem; }
+      .header { flex-direction: column; align-items: center; text-align: center; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Bouton langue ── -->
+  <div class="lang-bar">
+    <button class="lang-btn" onclick="toggleLang()">
+      <span id="flag">🇬🇧</span>
+      <span id="lang-label">English</span>
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-inner">
+
+      <!-- Header -->
+      <div class="header">
+        <div class="avatar-wrap">
+          <img class="avatar"
+               src="profile-picture.jpeg"
+               alt="Léo Nutin"
+               onerror="this.onerror=null; this.removeAttribute('src');" />
+          <span class="age-badge" id="t-age">18 ans</span>
+        </div>
+        <div class="header-info">
+          <p class="label" id="t-label">Profil personnel</p>
+          <h1 class="name">Léo<br/>Nutin</h1>
+          <p class="tagline" id="t-tagline">Étudiant BIB · IÉSEG School of Management · Lille</p>
+        </div>
+      </div>
+
+      <hr class="divider"/>
+
+      <!-- Bio -->
+      <p class="section-label" id="t-about">À propos</p>
+      <p class="bio" id="t-bio">
+        Étudiant en première année de Bachelor in International Business (BIB) à l'IÉSEG School of Management.
+        En parallèle, je suis la formation Le Wagon pour apprendre le développement web —
+        Curieux, motivé, et toujours partant pour de nouveaux défis.
+      </p>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value">1<sup style="font-size:0.65rem">ère</sup></span>
+          <span class="stat-name" id="t-stat1">Année BIB</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">Le Wagon</span>
+          <span class="stat-name" id="t-stat2">Formation</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">IÉSEG</span>
+          <span class="stat-name" id="t-stat3">École</span>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="contact-section">
+        <p class="section-label" id="t-contact">Contact</p>
+        <div class="contact-grid">
+
+          <!-- Outlook -->
+          <a class="contact-btn" href="mailto:leo.nutin@ieseg.fr">
+            <span class="contact-icon">
+              <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="8" width="26" height="32" rx="3" fill="#0078D4"/>
+                <path d="M14 16C10.7 16 8 18.7 8 22C8 25.3 10.7 28 14 28C17.3 28 20 25.3 20 22C20 18.7 17.3 16 14 16Z" fill="white"/>
+                <rect x="28" y="14" width="18" height="3" rx="1.5" fill="#0078D4"/>
+                <path d="M28 18L46 24L28 30V18Z" fill="#0078D4"/>
+                <rect x="28" y="30" width="18" height="3" rx="1.5" fill="#0078D4"/>
+              </svg>
+            </span>
+            leo.nutin@ieseg.fr
+            <span class="contact-label" id="t-email">Email</span>
+          </a>
+
+          <!-- Téléphone -->
+          <a class="contact-btn" href="tel:+33781659527">
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6.6 10.8C7.8 13.2 9.8 15.2 12.2 16.4L14 14.6C14.3 14.3 14.7 14.3 15 14.5C15.9 14.9 16.9 15.1 17.9 15.1C18.4 15.1 18.8 15.5 18.8 16V18.8C18.8 19.3 18.4 19.7 17.9 19.7C9.7 19.7 3.1 13.1 3.1 4.9C3.1 4.4 3.5 4 4 4H6.8C7.3 4 7.7 4.4 7.7 4.9C7.7 5.9 7.9 6.9 8.3 7.8C8.5 8.1 8.4 8.5 8.1 8.8L6.6 10.8Z" fill="#c9a96e"/>
+              </svg>
+            </span>
+            <span id="t-phone">07 81 65 95 27</span>
+            <span class="contact-label" id="t-phone-label">Téléphone</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a class="contact-btn" href="https://www.linkedin.com/in/l%C3%A9o-nutin-72a562336" target="_blank">
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <rect width="24" height="24" rx="4" fill="#0A66C2"/>
+                <path d="M7.2 9.5H5V19H7.2V9.5ZM6.1 8.5C5.4 8.5 5 8 5 7.4C5 6.8 5.5 6.3 6.1 6.3C6.7 6.3 7.2 6.8 7.2 7.4C7.2 8 6.8 8.5 6.1 8.5ZM19 19H16.8V13.8C16.8 12.3 16 11.6 15 11.6C14 11.6 13 12.4 13 13.8V19H10.8V9.5H13V10.9C13.5 9.9 14.6 9.3 15.9 9.3C17.8 9.3 19 10.6 19 12.9V19Z" fill="white"/>
+              </svg>
+            </span>
+            Léo Nutin
+            <span class="contact-label">LinkedIn</span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      fr: {
+        age: '18 ans',
+        label: 'Profil personnel',
+        tagline: 'Étudiant BIB · IÉSEG School of Management · Lille',
+        about: 'À propos',
+        bio: "Étudiant en première année de Bachelor in International Business (BIB) à l'IÉSEG School of Management. En parallèle, je suis la formation Le Wagon pour apprendre le développement web — HTML, CSS, JavaScript et bien plus. Curieux, motivé, et toujours partant pour de nouveaux défis.",
+        stat1: 'Année BIB',
+        stat2: 'Formation',
+        stat3: 'École',
+        contact: 'Contact',
+        email: 'Email',
+        phone: '07 81 65 95 27',
+        phoneLabel: 'Téléphone',
+        btnFlag: '🇬🇧',
+        btnLabel: 'English',
+      },
+      en: {
+        age: '18 y/o',
+        label: 'Personal profile',
+        tagline: 'BIB Student · IÉSEG School of Management · Lille',
+        about: 'About',
+        bio: "First-year Bachelor in International Business (BIB) student at IÉSEG School of Management. Alongside my studies, I am attending Le Wagon's coding bootcamp to learn web development — Curious, driven, and always eager for new challenges.",
+        stat1: 'BIB Year',
+        stat2: 'Bootcamp',
+        stat3: 'School',
+        contact: 'Contact',
+        email: 'Email',
+        phone: '+33 7 81 65 95 27',
+        phoneLabel: 'Phone',
+        btnFlag: '🇫🇷',
+        btnLabel: 'Français',
+      }
+    };
+
+    let lang = 'fr';
+
+    function toggleLang() {
+      lang = lang === 'fr' ? 'en' : 'fr';
+      const t = translations[lang];
+      document.getElementById('t-age').textContent        = t.age;
+      document.getElementById('t-label').textContent      = t.label;
+      document.getElementById('t-tagline').textContent    = t.tagline;
+      document.getElementById('t-about').textContent      = t.about;
+      document.getElementById('t-bio').textContent        = t.bio;
+      document.getElementById('t-stat1').textContent      = t.stat1;
+      document.getElementById('t-stat2').textContent      = t.stat2;
+      document.getElementById('t-stat3').textContent      = t.stat3;
+      document.getElementById('t-contact').textContent    = t.contact;
+      document.getElementById('t-email').textContent      = t.email;
+      document.getElementById('t-phone').textContent      = t.phone;
+      document.getElementById('t-phone-label').textContent = t.phoneLabel;
+      document.getElementById('flag').textContent         = t.btnFlag;
+      document.getElementById('lang-label').textContent   = t.btnLabel;
+      document.documentElement.lang = lang;
+    }
+  </script>
+
+</body>
+</html>
